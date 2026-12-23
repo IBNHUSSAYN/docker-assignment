@@ -1,0 +1,55 @@
+
+services:
+
+  # Flask application
+  web:
+    image: app:v2
+
+    container_name: contact-web
+
+    ports:
+      - "${APP_PORT}:5000"
+
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: contact_db
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+  # MySQL database
+  db:
+    image: ${MYSQL_IMAGE}
+
+    container_name: contact-db
+    
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: contact_db
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - ${PERSISTENCE_VOLUME}
+
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=rootpassword mysqladmin ping -h 127.0.0.1 -uroot --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+    restart: unless-stopped
+
+
+# Persistent database storage
+volumes:
+  mysql_data:
