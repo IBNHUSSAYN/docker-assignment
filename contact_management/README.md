@@ -1,17 +1,20 @@
-1. The contact management application is written is python using flask package and html for static webpage, it uses mysql database to save user's name, email and messages, it also feature searching for users if already exist to avoid duplicate of data on the database.
+The contact management application is written is python using flask package and html for static webpage,
+it uses mysql database to save user's name, email and messages, it also feature searching for users if 
+already exist to avoid duplicate of data on the database.
 
-2. Docker command to build and run the application
-#this build the application image
+Docker command to build and run the application
 -> docker build -t app:v1 .
 
 #this run the application image in deteach mode and bind the listen port to 5001
 -> docker run -d --name contact_web -p 5001:5000 app:v1
 
-3. for persistence data and backup, i bind my named volume "mysql_data" with mysql data directory, syntax as follows
+For persistence data and backup, i bind my named volume "mysql_data" with mysql data directory, syntax as follows
 -> volumes:
-    mysql_data:/var/lib/mysql
-4. the containers communicate through default network created my compose named "contact_management_default"
-5. To start the application using docker compose command 
+        mysql_data:/var/lib/mysql
+        
+The containers communicate through default network created my compose named "contact_management_default"
+
+How to start using docker compose command 
 To start fresh compose ymal file and in deteach mode
 -> docker compose up -d 
 To remove compose running application with removing/loosing the data saved my the application
