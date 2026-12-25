@@ -19,7 +19,7 @@ jobs:
         #change directory to contact_management
         cd contact_management
         #Build the Dockerfile in contact_management directory
-        #docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+        docker build . --file Dockerfile --tag app:v2
         #List Image in the OS
         docker image ls
         #Start docker compose 
