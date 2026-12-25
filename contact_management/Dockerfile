@@ -23,7 +23,6 @@ COPY app.py .
 # Copy HTML templates
 COPY templates ./templates
 
-COPY --from=
 # Expose application port
 EXPOSE 5000
 
