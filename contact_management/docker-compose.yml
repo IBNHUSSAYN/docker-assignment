@@ -3,7 +3,7 @@ services:
 
   # Flask application
   web:
-    image: app:v2
+    build: .
 
     container_name: contact-web
 
