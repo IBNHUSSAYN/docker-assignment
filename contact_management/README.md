@@ -23,3 +23,5 @@ To remove compose running application with all data saved by the application and
 -> docker compose down -v 
 6. DOCKERHUB REPOSITORY LINK
 -> https://hub.docker.com/repository/docker/abuhaneefah/my_app_image/tags
+
+the .dockerignore, .env file are included for practice and verification
